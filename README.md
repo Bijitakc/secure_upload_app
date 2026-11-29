@@ -97,6 +97,8 @@ It provisions:
 
 The configuration supports both LocalStack and AWS.
 
+**Terraform Implementation Article:** https://medium.com/@bijitakc/i-added-terraform-to-my-flask-app-heres-what-i-learned-234618c09af4
+
 ## CI
 
 GitHub Actions runs the CI pipeline on pull requests targeting `master` and pushes to `master`.
