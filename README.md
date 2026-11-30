@@ -88,14 +88,13 @@ The local TLS certificate and private key are intentionally excluded from Git.
 
 Terraform configuration is available in the `terraform/` directory.
 
-It provisions:
+It provisions the AWS infrastructure for the application, including:
+- **S3:** Bucket with server-side encryption, public access blocks, HTTPS-only bucket policy, and CORS configuration.
+- **IAM:** EC2 instance role with a least-privilege S3 access policy, IAM instance profile, and AWS Systems Manager permissions.
+- **Networking:** Custom VPC, public and private subnets, Internet Gateway, route tables, and security groups.
+- **Compute:** EC2 instance configured with an Ubuntu AMI, Docker installation through user data, and an Elastic IP.
 
-- S3 bucket with encryption and public access restrictions
-- HTTPS-only bucket policy
-- S3 CORS configuration
-- IAM user and least-privilege S3 access policy
-
-The configuration supports both LocalStack and AWS.
+The Terraform configuration is set up to work with both AWS and LocalStack, allowing infrastructure development and testing locally without requiring a real AWS account. LocalStack was used to test the Terraform workflow and resource provisioning.
 
 **Terraform Implementation Article:** https://medium.com/@bijitakc/i-added-terraform-to-my-flask-app-heres-what-i-learned-234618c09af4
 
