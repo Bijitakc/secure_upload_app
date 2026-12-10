@@ -47,7 +47,7 @@ jobs:
             -t ghcr.io/bijitakc/secure-upload-app:${{ github.sha }} .
       
       - name: Scan Docker image
-        uses: aquasecurity/trivy-action@v0.33.1
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           version: "v0.76.2"
           image-ref: ghcr.io/bijitakc/secure-upload-app:${{ github.sha }}
