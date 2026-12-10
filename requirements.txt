@@ -6,7 +6,7 @@ botocore==1.42.34
 cachelib==0.13.0
 certifi==2026.10.18
 cffi==2.0.0
-charset-normalizer==3.4.4
+charset-normalizer==3.5.3
 click==8.3.1
 cryptography==50.0.0
 dnspython==2.9.2
