@@ -1,4 +1,4 @@
-FROM nginx:1.23-alpine
+FROM nginx:1.31-alpine
 ARG NGINX_CONF
 
 RUN rm /etc/nginx/conf.d/default.conf
