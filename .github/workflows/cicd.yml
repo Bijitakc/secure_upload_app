@@ -1,4 +1,4 @@
-name: Docker CI
+name: Secure Upload App CI/CD
 
 on:
   push:
@@ -25,11 +25,17 @@ jobs:
         with:
           python-version: "3.12"
       
+      - name: Install Python security tools
+        run: python -m pip install pip-audit bandit
+
       - name: Install pip-audit
         run: python -m pip install pip-audit
       
       - name: Audit Python dependencies
         run: pip-audit -r requirements.txt
+      
+      - name: Run Bandit SAST
+        run: bandit -r . --severity-level medium -x .venv,venv
       
       - name: Prepare test environment
         run: cp .env.test.sample .env.test
